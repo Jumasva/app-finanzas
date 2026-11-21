@@ -85,7 +85,9 @@ function ButtonContent({
   return (
     <>
       {loading ? <LoaderIcon size={iconSize} className="animate-spin" /> : IconLeft && <IconLeft size={iconSize} />}
-      {children}
+      {/* El texto va en un span: el traductor del navegador y algunas extensiones reemplazan los nodos de texto,
+          y al aparecer el spinner React fallaría al insertarlo antes de un texto que ya no existe (insertBefore) */}
+      {children && <span>{children}</span>}
       {IconRight && <IconRight size={iconSize} />}
     </>
   );
