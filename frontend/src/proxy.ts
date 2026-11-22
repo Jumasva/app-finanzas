@@ -22,7 +22,7 @@ const PUBLIC_ROUTES = [
 // la guardia de (app) lo descubre con /auth/me y lleva a /ingresar?sesion=expirada
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const isPublic = PUBLIC_ROUTES.includes(pathname) || pathname.startsWith('/design-system');
+  const isPublic = PUBLIC_ROUTES.includes(pathname);
 
   if (!isPublic && !request.cookies.has(SESSION_COOKIE)) {
     return NextResponse.redirect(new URL('/ingresar', request.url));
