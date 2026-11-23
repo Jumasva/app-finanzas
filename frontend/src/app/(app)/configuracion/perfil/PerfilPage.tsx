@@ -6,8 +6,6 @@ export default function PerfilPage() {
     return (
         <div className="">
             <ProfileView />
-
-            {console.log(ProfileView)}
         </div>
     );
 }
