@@ -21,6 +21,7 @@ function registrationData(array $overrides = []): array
 {
     return array_merge([
         'name' => 'Ana Pérez',
+        'username' => 'Ana.Perez_95',
         'birth_date' => '1995-04-12',
         'email' => 'Ana@Correo.com',
         'password' => 'mi clave segura 7',
@@ -32,6 +33,7 @@ it('crea la cuenta activa en COP, sin verificar y sin iniciar sesión', function
     $this->postJson('/api/v1/auth/register', registrationData())
         ->assertCreated()
         ->assertJsonPath('data.name', 'Ana Pérez')
+        ->assertJsonPath('data.username', 'ana.perez_95')
         ->assertJsonPath('data.birth_date', '1995-04-12')
         ->assertJsonPath('data.email', 'ana@correo.com')
         ->assertJsonPath('data.currency_code', 'COP')
@@ -51,6 +53,7 @@ it('responde 422 cuando faltan los datos', function () {
         ->assertUnprocessable()
         ->assertJsonValidationErrors([
             'name' => 'Escribe tu nombre.',
+            'username' => 'Escribe tu nombre de usuario.',
             'birth_date' => 'Escribe tu fecha de nacimiento.',
             'email' => 'Escribe tu correo.',
             'password' => 'Escribe tu contraseña.',
@@ -101,6 +104,35 @@ it('responde 422 cuando el correo ya existe, sin distinguir mayúsculas', functi
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['email' => 'Ya existe una cuenta con este correo.']);
 });
+
+it('responde 422 cuando el nombre de usuario ya existe, sin distinguir mayúsculas', function () {
+    User::factory()->create(['username' => 'ana.perez_95']);
+
+    $this->postJson('/api/v1/auth/register', registrationData(['username' => 'ANA.Perez_95']))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['username' => 'Este nombre de usuario ya está en uso. Elige otro.']);
+});
+
+it('acepta nombres de usuario de 3 y de 30 caracteres', function (string $username) {
+    $this->postJson('/api/v1/auth/register', registrationData(['username' => $username]))
+        ->assertCreated()
+        ->assertJsonPath('data.username', $username);
+})->with([
+    '3 caracteres' => ['ana'],
+    '30 caracteres' => [str_repeat('a', 30)],
+]);
+
+it('responde 422 cuando el nombre de usuario no es válido', function (string $username, string $message) {
+    $this->postJson('/api/v1/auth/register', registrationData(['username' => $username]))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['username' => $message]);
+})->with([
+    'menos de 3 caracteres' => ['an', 'Nombre de usuario debe tener al menos 3 caracteres.'],
+    'más de 30 caracteres' => [str_repeat('a', 31), 'Nombre de usuario no puede tener más de 30 caracteres.'],
+    'con espacio' => ['ana perez', 'Usa solo letras sin tildes, números, punto y guion bajo.'],
+    'con tilde' => ['anapérez', 'Usa solo letras sin tildes, números, punto y guion bajo.'],
+    'con arroba' => ['@ana', 'Usa solo letras sin tildes, números, punto y guion bajo.'],
+]);
 
 it('responde 422 cuando las contraseñas no coinciden', function () {
     $this->postJson('/api/v1/auth/register', registrationData(['password_confirmation' => 'otra clave 123']))

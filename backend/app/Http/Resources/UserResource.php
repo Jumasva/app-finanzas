@@ -17,6 +17,8 @@ class UserResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
+            // Solo se muestra (@usuario); la sesión se inicia con el correo
+            'username' => $this->username,
             // Fecha sin hora (AAAA-MM-DD). null solo en cuentas creadas antes de pedirla
             'birth_date' => $this->birth_date?->toDateString(),
             'email' => $this->email,

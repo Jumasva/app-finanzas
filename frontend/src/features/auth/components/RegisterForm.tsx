@@ -31,6 +31,7 @@ export function RegisterForm() {
     await run(async () => {
       await register({
         name: String(form.get('name')),
+        username: String(form.get('username')),
         birth_date: String(form.get('birth_date')),
         email,
         password,
@@ -56,6 +57,21 @@ export function RegisterForm() {
           placeholder="Ej. Laura Gómez"
           required
           error={fieldErrors.name}
+        />
+
+        {/* autoComplete off: «username» haría que el navegador lo guarde como el dato para entrar, y se entra con el correo */}
+        <FormField
+          label="Nombre de usuario"
+          name="username"
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          maxLength={30}
+          icon={UserIcon}
+          placeholder="Ej. laura.gomez"
+          required
+          helper="De 3 a 30 caracteres: letras sin tildes, números, punto y guion bajo."
+          error={fieldErrors.username}
         />
 
         {/* Edad mínima de 18 años: la valida la API con la fecha de Bogotá. El input date envía AAAA-MM-DD */}

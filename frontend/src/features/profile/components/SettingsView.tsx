@@ -13,15 +13,15 @@ import type { User } from '@/features/auth/api';
 import { useLogout } from '@/features/auth/hooks/useLogout';
 import { useSession } from '@/features/auth/session';
 import { ChangeEmailDialog } from '@/features/profile/components/ChangeEmailDialog';
-import { ChangeNameDialog } from '@/features/profile/components/ChangeNameDialog';
 import { ChangePasswordDialog } from '@/features/profile/components/ChangePasswordDialog';
 import { CurrencyRow } from '@/features/profile/components/CurrencyRow';
 import { DeactivateAccountDialog } from '@/features/profile/components/DeactivateAccountDialog';
+import { EditProfileDialog } from '@/features/profile/components/EditProfileDialog';
 import { UnverifiedEmailAlert } from '@/features/profile/components/UnverifiedEmailAlert';
 import { formatDate, toBogotaDate } from '@/lib/date';
 import { initials } from '@/lib/format';
 
-type OpenDialog = 'name' | 'email' | 'password' | 'deactivate' | null;
+type OpenDialog = 'profile' | 'email' | 'password' | 'deactivate' | null;
 
 const LOCKED = 'Verifica tu correo para usar esta opción';
 
@@ -46,7 +46,7 @@ export function SettingsView() {
       {/* El marco es el degradado; el panel blanco deja ver la cabecera arriba y un borde alrededor */}
       <div className="mx-auto w-full max-w-[582px] rounded-[40px] bg-linear-to-r from-brand-secondary to-brand-primary px-1.5 pt-14 pb-1.5 sm:rounded-[60px] sm:px-2.5 sm:pt-19 sm:pb-2.5">
         <div className="flex flex-col gap-6 rounded-[34px] bg-background-page px-4 pb-6 sm:rounded-[50px] sm:px-10 sm:pb-8">
-          <ProfileSummary user={user} onEditName={() => setDialog('name')} />
+          <ProfileSummary user={user} onEdit={() => setDialog('profile')} />
 
           {!verified && <UnverifiedEmailAlert email={user.email} />}
 
@@ -122,7 +122,7 @@ export function SettingsView() {
         </div>
       </div>
 
-      <ChangeNameDialog open={dialog === 'name'} onClose={close} current={user.name} />
+      <EditProfileDialog open={dialog === 'profile'} onClose={close} user={user} />
       <ChangeEmailDialog open={dialog === 'email'} onClose={close} current={user.email} />
       <ChangePasswordDialog open={dialog === 'password'} onClose={close} />
       <DeactivateAccountDialog open={dialog === 'deactivate'} onClose={close} />
@@ -132,7 +132,7 @@ export function SettingsView() {
 
 /* ══ Quién es el usuario: avatar sobre la cabecera, nombre, estado y datos de la cuenta ══ */
 
-function ProfileSummary({ user, onEditName }: { user: User; onEditName: () => void }) {
+function ProfileSummary({ user, onEdit }: { user: User; onEdit: () => void }) {
   return (
     <section aria-label="Tu perfil" className="flex flex-col">
       {/* Margen negativo: la mitad del avatar queda sobre el degradado */}
@@ -147,12 +147,14 @@ function ProfileSummary({ user, onEditName }: { user: User; onEditName: () => vo
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
         <div className="flex min-w-0 items-center gap-1">
           <p className="min-w-0 font-heading text-h2 wrap-anywhere text-content-primary">{user.name}</p>
-          <Button variant="tertiary" size="sm" iconLeft={PencilIcon} aria-label="Cambiar nombre" onClick={onEditName} />
+          <Button variant="tertiary" size="sm" iconLeft={PencilIcon} aria-label="Editar perfil" onClick={onEdit} />
         </div>
         <Badge tone={user.status === 'active' ? 'success' : 'neutral'} dot className="text-label-sm">
           {user.status === 'active' ? 'Activo' : 'Inactivo'}
         </Badge>
       </div>
+
+      <p className="font-heading text-h4 font-normal wrap-anywhere text-content-secondary">@{user.username}</p>
 
       <DetailList
         className="mt-4"

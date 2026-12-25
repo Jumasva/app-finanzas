@@ -5,6 +5,8 @@ import { api } from '@/lib/api';
 export type User = {
   id: number;
   name: string;
+  // Solo se muestra (@usuario); la sesión se inicia con el correo
+  username: string;
   // AAAA-MM-DD. null solo en cuentas creadas antes de pedirla
   birth_date: string | null;
   email: string;
@@ -39,6 +41,7 @@ export function getMe({ handleSession = true } = {}) {
 // 201 con el User. No inicia sesión: se envía el enlace para verificar el correo
 export function register(data: {
   name: string;
+  username: string;
   birth_date: string;
   email: string;
   password: string;

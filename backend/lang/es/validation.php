@@ -32,6 +32,10 @@ return [
         'currency_code' => [
             'required' => 'Elige tu moneda.',
         ],
+        'username' => [
+            'regex' => 'Usa solo letras sin tildes, números, punto y guion bajo.',
+            'unique' => 'Este nombre de usuario ya está en uso. Elige otro.',
+        ],
         'password' => [
             'current_password' => 'La contraseña no es correcta.',
             'different' => 'Tu contraseña nueva debe ser distinta de la actual.',
@@ -41,6 +45,7 @@ return [
     // Nombres de los campos tal como los ve el usuario
     'attributes' => [
         'name' => 'nombre',
+        'username' => 'nombre de usuario',
         'birth_date' => 'fecha de nacimiento',
         'email' => 'correo',
         'password' => 'contraseña',

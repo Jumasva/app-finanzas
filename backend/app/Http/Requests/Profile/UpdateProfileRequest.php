@@ -2,13 +2,13 @@
 
 namespace App\Http\Requests\Profile;
 
-use App\Http\Requests\Concerns\NormalizesEmail;
+use App\Http\Requests\Concerns\ValidatesUsername;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class UpdateProfileRequest extends FormRequest
 {
-    use NormalizesEmail;
+    use ValidatesUsername;
 
     /**
      * Solo llega aquí un usuario con sesión: la ruta es privada.
@@ -27,6 +27,7 @@ class UpdateProfileRequest extends FormRequest
     {
         return [
             'name' => ['sometimes', 'required', 'string', 'max:100'],
+            'username' => ['sometimes', ...$this->usernameRules($this->user())],
             'email' => ['sometimes', 'required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($this->user())],
         ];
     }
