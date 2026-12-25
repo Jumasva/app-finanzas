@@ -44,7 +44,7 @@ export function SettingsView() {
   return (
     <div className="px-4 py-6 md:px-8 md:py-10">
       {/* El marco es el degradado; el panel blanco deja ver la cabecera arriba y un borde alrededor */}
-      <div className="mx-auto w-full max-w-[582px] rounded-[40px] bg-linear-to-r from-brand-secondary to-brand-primary px-1.5 pt-14 pb-1.5 sm:rounded-[60px] sm:px-2.5 sm:pt-19 sm:pb-2.5">
+      <div className="mx-auto w-full max-w-[580px] rounded-[40px] bg-linear-to-r from-brand-secondary to-brand-primary px-1.5 pt-14 pb-1.5 sm:rounded-[60px] sm:px-2.5 sm:pt-19 sm:pb-2.5">
         <div className="flex flex-col gap-6 rounded-[34px] bg-background-page px-4 pb-6 sm:rounded-[50px] sm:px-10 sm:pb-8">
           <ProfileSummary user={user} onEdit={() => setDialog('profile')} />
 
@@ -110,6 +110,7 @@ export function SettingsView() {
             />
             <SettingRow
               icon={XIcon}
+              icon_danger
               title="Desactivar cuenta"
               description={verified ? 'Desactiva tu cuenta conservando la información' : LOCKED}
               control={
@@ -129,6 +130,7 @@ export function SettingsView() {
     </div>
   );
 }
+
 
 /* ══ Quién es el usuario: avatar sobre la cabecera, nombre, estado y datos de la cuenta ══ */
 
