@@ -10,7 +10,7 @@ use App\Http\Resources\UserResource;
 class UpdateProfileController extends Controller
 {
     /**
-     * PATCH /profile: actualiza el nombre, el correo o ambos.
+     * PATCH /profile: actualiza el nombre, el nombre de usuario o el correo; solo lo que se envía.
      */
     public function __invoke(UpdateProfileRequest $request, UpdateProfile $updateProfile): UserResource
     {

@@ -10,7 +10,7 @@ beforeEach(function () {
 
     $this->withHeader('Origin', 'http://localhost:3000');
 
-    $this->user = User::factory()->create(['name' => 'Ana Pérez', 'email' => 'ana@correo.com']);
+    $this->user = User::factory()->create(['name' => 'Ana Pérez', 'username' => 'ana.perez', 'email' => 'ana@correo.com']);
 });
 
 it('actualiza solo el nombre y deja el correo igual', function () {
@@ -21,6 +21,35 @@ it('actualiza solo el nombre y deja el correo igual', function () {
         ->assertJsonPath('data.email', 'ana@correo.com');
 
     expect($this->user->fresh()->name)->toBe('Ana María Pérez');
+});
+
+it('actualiza el nombre de usuario y lo guarda en minúsculas', function () {
+    $this->actingAs($this->user)
+        ->patchJson('/api/v1/profile', ['username' => 'Ana_95'])
+        ->assertOk()
+        ->assertJsonPath('data.username', 'ana_95')
+        ->assertJsonPath('data.name', 'Ana Pérez');
+
+    expect($this->user->fresh()->username)->toBe('ana_95');
+    Notification::assertNothingSent();
+});
+
+it('acepta que envíe su mismo nombre de usuario', function () {
+    $this->actingAs($this->user)
+        ->patchJson('/api/v1/profile', ['username' => 'ANA.perez'])
+        ->assertOk()
+        ->assertJsonPath('data.username', 'ana.perez');
+});
+
+it('responde 422 cuando el nombre de usuario es de otra cuenta, sin distinguir mayúsculas', function () {
+    User::factory()->create(['username' => 'luis']);
+
+    $this->actingAs($this->user)
+        ->patchJson('/api/v1/profile', ['username' => 'LUIS'])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['username' => 'Este nombre de usuario ya está en uso. Elige otro.']);
+
+    expect($this->user->fresh()->username)->toBe('ana.perez');
 });
 
 it('actualiza el correo y lo guarda en minúsculas', function () {
@@ -69,6 +98,9 @@ it('responde 422 cuando un campo enviado no cumple el formato', function (array 
 })->with([
     'nombre vacío' => [['name' => ''], 'name', 'Escribe tu nombre.'],
     'nombre de más de 100 caracteres' => [['name' => str_repeat('a', 101)], 'name', 'Nombre no puede tener más de 100 caracteres.'],
+    'usuario vacío' => [['username' => ''], 'username', 'Escribe tu nombre de usuario.'],
+    'usuario de menos de 3 caracteres' => [['username' => 'an'], 'username', 'Nombre de usuario debe tener al menos 3 caracteres.'],
+    'usuario con caracteres no permitidos' => [['username' => 'ana perez'], 'username', 'Usa solo letras sin tildes, números, punto y guion bajo.'],
     'correo sin formato' => [['email' => 'ana-correo.com'], 'email', 'Escribe un correo válido.'],
 ]);
 

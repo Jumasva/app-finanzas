@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
-use App\Http\Requests\Concerns\NormalizesEmail;
+use App\Http\Requests\Concerns\ValidatesUsername;
 use App\Support\Clock;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -10,7 +10,7 @@ use Illuminate\Validation\Rules\Password;
 
 class RegisterRequest extends FormRequest
 {
-    use NormalizesEmail;
+    use ValidatesUsername;
 
     /**
      * Cualquier visitante puede registrarse: la ruta es pública.
@@ -34,6 +34,7 @@ class RegisterRequest extends FormRequest
 
         return [
             'name' => ['required', 'string', 'max:100'],
+            'username' => $this->usernameRules(),
             'birth_date' => ['required', 'date_format:Y-m-d', 'before_or_equal:'.$latest, 'after_or_equal:'.$earliest],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
             'password' => ['required', 'string', 'confirmed', Password::defaults()],

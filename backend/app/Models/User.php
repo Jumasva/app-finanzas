@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'birth_date', 'email', 'password', 'currency_code'])]
+#[Fillable(['name', 'username', 'birth_date', 'email', 'password', 'currency_code'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -45,6 +45,16 @@ class User extends Authenticatable
      * Guarda el correo sin espacios y en minúsculas (RNF-SEG-014).
      */
     protected function email(): Attribute
+    {
+        return Attribute::make(
+            set: fn (string $value) => mb_strtolower(trim($value)),
+        );
+    }
+
+    /**
+     * Guarda el nombre de usuario en minúsculas: @Laura y @laura son el mismo.
+     */
+    protected function username(): Attribute
     {
         return Attribute::make(
             set: fn (string $value) => mb_strtolower(trim($value)),
