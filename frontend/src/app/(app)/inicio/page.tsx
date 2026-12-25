@@ -4,8 +4,7 @@ import { SessionTestPanel } from '@/features/auth/components/SessionTestPanel';
 export default function InicioPage() {
   return (
     <div className="flex flex-col gap-8 p-4 md:p-8">
-      {/* Botones para probar la sesión; no aparecen en producción */}
-      {process.env.NODE_ENV !== 'production' && <SessionTestPanel />}
+
     </div>
   );
 }

@@ -1,4 +1,4 @@
-/* ══ ESTILOS COMPARTIDOS · clases que usan varios componentes del design system ══ */
+/* ══ ESTILOS COMPARTIDOS · clases que usan varios componentes de ui/ ══ */
 /* Si una clase se repite en dos componentes, va aquí: así un cambio de Figma se hace en un solo lugar */
 
 /* ── Botón gris de solo ícono: colapsar, cerrar, flechas de periodo y calendario, menú ⋯ ── */
