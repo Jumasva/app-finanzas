@@ -1,14 +1,14 @@
 'use client';
 
 import { Avatar } from '@/components/ui/atoms/Avatar';
-import { ChevronDownIcon, LogOutIcon, SettingsIcon, UserIcon } from '@/components/ui/atoms/icons';
+import { ChevronDownIcon, LogOutIcon, SettingsIcon } from '@/components/ui/atoms/icons';
 import { DropdownMenu } from '@/components/ui/molecules/DropdownMenu';
 import { useLogout } from '@/features/auth/hooks/useLogout';
 import { useSession } from '@/features/auth/session';
 import { initials } from '@/lib/format';
 
 /* ══ USERMENU · Figma › Organisms › O02 Topbar › User menu ══ */
-/* Avatar del usuario con su menú: Mi perfil, Configuración y Cerrar sesión. El menú es el Dropdown menu (M14) */
+/* Avatar del usuario con su menú: Configuración y Cerrar sesión. El menú es el Dropdown menu (M14) */
 
 export function UserMenu() {
   const user = useSession();
@@ -35,7 +35,6 @@ export function UserMenu() {
         </div>
       }
       items={[
-        { label: 'Mi perfil', href: '/configuracion/perfil', icon: UserIcon },
         { label: 'Configuración', href: '/configuracion', icon: SettingsIcon },
         'divider',
         {
