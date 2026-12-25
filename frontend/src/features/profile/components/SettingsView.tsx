@@ -73,7 +73,8 @@ export function SettingsView() {
               description="Cambia el correo electrónico asociado a la cuenta"
               control={
                 <Button
-                  variant="secondary"
+                  className='w-26'
+                  variant="primary"
                   size="sm"
                   aria-label="Cambiar correo electrónico"
                   onClick={() => setDialog('email')}
@@ -88,7 +89,8 @@ export function SettingsView() {
               description={verified ? 'Cambia tu contraseña usando la actual' : LOCKED}
               control={
                 <Button
-                  variant="secondary"
+                  className='w-26'
+                  variant="primary"
                   size="sm"
                   aria-label="Cambiar contraseña"
                   onClick={() => setDialog('password')}
@@ -103,7 +105,7 @@ export function SettingsView() {
               title="Cerrar sesión"
               description={logoutError ?? 'Sal de la cuenta en este dispositivo'}
               control={
-                <Button variant="secondary" size="sm" onClick={logout} loading={loggingOut}>
+                <Button variant="primary" className='w-26' size="sm" onClick={logout} loading={loggingOut}>
                   Salir
                 </Button>
               }
@@ -114,7 +116,7 @@ export function SettingsView() {
               title="Desactivar cuenta"
               description={verified ? 'Desactiva tu cuenta conservando la información' : LOCKED}
               control={
-                <Button variant="destructive" size="sm" onClick={() => setDialog('deactivate')} disabled={!verified}>
+                <Button variant="destructive" className='w-26' size="sm" onClick={() => setDialog('deactivate')} disabled={!verified}>
                   Desactivar
                 </Button>
               }
