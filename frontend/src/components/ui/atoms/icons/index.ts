@@ -61,6 +61,7 @@ export { MoreHorizontalIcon } from './MoreHorizontalIcon';
 export { FilterIcon } from './FilterIcon';
 export { PencilIcon } from './PencilIcon';
 export { WifiOffIcon } from './WifiOffIcon';
+export { MoonIcon } from './MoonIcon';
 
 /* El ícono de cada estado: info, success, warning, danger */
 export { statusIcons, type Status } from './statusIcons';

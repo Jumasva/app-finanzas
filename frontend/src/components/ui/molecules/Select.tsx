@@ -35,6 +35,8 @@ type SelectProps = Omit<FieldShellProps, 'success' | 'labelAction'> & {
   // Para enviarlo en un <form>: va en un input oculto
   name?: string;
   id?: string;
+  // El nombre para el lector de pantalla cuando no hay label visible
+  'aria-label'?: string;
 };
 
 /* ══ SELECT · Figma › Molecules › M13 Select ══ */
@@ -58,6 +60,7 @@ export function Select({
   optional,
   disabled = false,
   className,
+  'aria-label': ariaLabel,
 }: SelectProps) {
   const generatedId = useId();
   const buttonId = id ?? generatedId;
@@ -137,6 +140,7 @@ export function Select({
           id={buttonId}
           type="button"
           role="combobox"
+          aria-label={ariaLabel}
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={listId}
@@ -178,8 +182,8 @@ export function Select({
         <ul
           id={listId}
           role="listbox"
-          aria-label={label}
-          aria-labelledby={label ? undefined : buttonId}
+          aria-label={label ?? ariaLabel}
+          aria-labelledby={label || ariaLabel ? undefined : buttonId}
           hidden={!open}
           className={cn(popoverPanel, 'absolute inset-x-0 top-full z-40 mt-1.5 max-h-72 overflow-y-auto p-1')}
         >

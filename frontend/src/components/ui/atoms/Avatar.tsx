@@ -1,7 +1,7 @@
 import { UserIcon } from '@/components/ui/atoms/icons';
 import { cn } from '@/lib/cn';
 
-type Size = 24 | 32 | 40 | 48;
+type Size = 24 | 32 | 40 | 48 | 112;
 
 type AvatarProps = Omit<React.ComponentProps<'span'>, 'children'> & {
   // Nombre completo: es lo que lee el lector de pantalla
@@ -13,13 +13,14 @@ type AvatarProps = Omit<React.ComponentProps<'span'>, 'children'> & {
 };
 
 /* ══ CLASES · Figma › Atomic Design › Avatar ══ */
-/* Foto o iniciales del usuario. Siempre circular. 24 comentarios · 32 topbar · 40 listas · 48 perfil */
+/* Foto o iniciales del usuario. Siempre circular. 24 comentarios · 32 topbar · 40 listas · 48 destacado · 112 perfil */
 
 const sizes: Record<Size, { box: string; initials: string; icon: string; status: string }> = {
   24: { box: 'size-6', initials: 'text-[10px]', icon: 'size-3.5', status: 'size-1.5' },
   32: { box: 'size-8', initials: 'text-[12px]', icon: 'size-4', status: 'size-2' },
   40: { box: 'size-10', initials: 'text-[14px]', icon: 'size-5', status: 'size-2.5' },
   48: { box: 'size-12', initials: 'text-[16px]', icon: 'size-6', status: 'size-3' },
+  112: { box: 'size-28', initials: 'text-[40px]', icon: 'size-14', status: 'size-7' },
 };
 
 /* ══ AVATAR · foto, iniciales o placeholder, con estado opcional ══ */

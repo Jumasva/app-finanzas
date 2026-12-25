@@ -1,84 +1,29 @@
-import Link from 'next/link';
-import { ChevronRightIcon, type IconComponent } from '@/components/ui/atoms/icons';
+import type { IconComponent } from '@/components/ui/atoms/icons';
 import { cn } from '@/lib/cn';
 
 type SettingRowProps = {
   icon: IconComponent;
   title: string;
   description?: string;
-  // Con valor y navegación: «COP · Peso» y la flecha. Toda la fila es el enlace (o el botón)
-  value?: string;
-  href?: string;
-  onClick?: () => void;
-  // Un control a la derecha: Switch, Button «Cambiar». Con control, la fila no es clicable
+  // Lo que va a la derecha: Switch, Select, Button «Cambiar»
   control?: React.ReactNode;
-  // Destructivo: Cerrar sesión, Desactivar cuenta
-  danger?: boolean;
   className?: string;
 };
 
-/* ══ CLASES · Figma › Molecules › M17 Setting row ══ */
-/* Padding 16, ícono de 20 en cuadro de 36, título 14 SemiBold y descripción 12 */
+/* ══ SETTINGROW · cada opción de la página de Configuración ══ */
+/* Ícono verde de 20 sin fondo, título 14 SemiBold y descripción 12 */
 
-/* ══ SETTINGROW · cada opción de la página de ajustes ══ */
+export function SettingRow({ icon: Icon, title, description, control, className }: SettingRowProps) {
+  return (
+    <div className={cn('flex min-h-14 w-full items-center gap-3 px-2.5 py-2', className)}>
+      <Icon size={20} className="text-brand-primary" />
 
-export function SettingRow({
-  icon: Icon,
-  title,
-  description,
-  value,
-  href,
-  onClick,
-  control,
-  danger = false,
-  className,
-}: SettingRowProps) {
-  const interactive = !control && (href || onClick);
-
-  const content = (
-    <>
-      <span
-        className={cn(
-          'grid size-9 shrink-0 place-items-center rounded-md',
-          danger ? 'bg-danger-light text-danger' : 'bg-background-subtle text-content-secondary',
-        )}
-      >
-        <Icon size={20} />
-      </span>
-
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className={cn('text-label', danger ? 'text-danger-dark' : 'text-content-primary')}>{title}</span>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <span className="text-label text-content-primary">{title}</span>
         {description && <span className="text-body-sm text-content-secondary">{description}</span>}
-      </span>
+      </div>
 
-      {value && <span className="shrink-0 text-body text-content-secondary">{value}</span>}
-      {interactive && !danger && <ChevronRightIcon size={20} className="shrink-0 text-content-tertiary" />}
-      {control && <span className="shrink-0">{control}</span>}
-    </>
+      {control && <div className="flex shrink-0">{control}</div>}
+    </div>
   );
-
-  const rowClass = cn(
-    'flex min-h-17 w-full items-center gap-3.5 px-4 py-3 text-left',
-    interactive && 'transition-colors hover:bg-background-subtle',
-    interactive && danger && 'hover:bg-danger-light',
-    className,
-  );
-
-  if (interactive && href) {
-    return (
-      <Link href={href} className={rowClass}>
-        {content}
-      </Link>
-    );
-  }
-
-  if (interactive) {
-    return (
-      <button type="button" onClick={onClick} className={rowClass}>
-        {content}
-      </button>
-    );
-  }
-
-  return <div className={rowClass}>{content}</div>;
 }

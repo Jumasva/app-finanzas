@@ -9,7 +9,7 @@ import { formatWait } from '@/lib/format';
 // Lo mismo que espera el backend entre envíos (contrato: reglas de forgot-password, 60 s)
 const RESEND_WAIT = 60;
 
-/* ══ UNVERIFIEDEMAILALERT · correo sin verificar en Configuración y Mi perfil ══ */
+/* ══ UNVERIFIEDEMAILALERT · correo sin verificar en Configuración ══ */
 /* Pasa después de cambiar el correo (RF-VECOR-064): la sesión sigue, pero la contraseña, la moneda
    y desactivar la cuenta piden el correo verificado (403 email_not_verified). POST /auth/verification-email */
 
