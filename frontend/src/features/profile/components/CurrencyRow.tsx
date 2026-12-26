@@ -8,6 +8,7 @@ import { useToast } from '@/components/ui/organisms/ToastProvider';
 import type { User } from '@/features/auth/api';
 import { useUpdateSession } from '@/features/auth/session';
 import { listCurrencies, updatePreferences, type Currency } from '@/features/profile/api';
+import { CurrencyFlag } from '@/features/profile/components/CurrencyFlag';
 import { ApiError } from '@/lib/api';
 
 type CurrencyRowProps = {
@@ -36,9 +37,8 @@ export function CurrencyRow({ current, verified, lockedMessage }: CurrencyRowPro
   }, [verified]);
 
   const ready = verified && currencies.length > 0;
-  const options = ready
-    ? currencies.map(({ code }) => ({ value: code, label: code }))
-    : [{ value: current, label: current }];
+  const codes = ready ? currencies.map(({ code }) => code) : [current];
+  const options = codes.map((code) => ({ value: code, label: code, leading: <CurrencyFlag code={code} /> }));
 
   async function change(value: string) {
     const currency = currencies.find(({ code }) => code === value);
@@ -66,7 +66,7 @@ export function CurrencyRow({ current, verified, lockedMessage }: CurrencyRowPro
         <Select
           aria-label="Moneda principal"
           size="md"
-          className="w-26"
+          className="w-30"
           options={options}
           value={saving ?? current}
           onChange={change}
