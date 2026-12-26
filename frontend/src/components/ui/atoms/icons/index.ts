@@ -14,8 +14,6 @@ export { MailIcon } from './MailIcon';
 export { LockIcon } from './LockIcon';
 export { EyeIcon } from './EyeIcon';
 export { PlusIcon } from './PlusIcon';
-export { DownloadIcon } from './DownloadIcon';
-export { TrashIcon } from './TrashIcon';
 export { CheckIcon } from './CheckIcon';
 export { XIcon } from './XIcon';
 export { ChevronDownIcon } from './ChevronDownIcon';
@@ -25,15 +23,7 @@ export { AlertIcon } from './AlertIcon';
 export { OkIcon } from './OkIcon';
 export { MinusIcon } from './MinusIcon';
 
-/* Categorías (Figma › Category icon) */
-export { UtensilsIcon } from './UtensilsIcon';
-export { CarIcon } from './CarIcon';
-export { BriefcaseIcon } from './BriefcaseIcon';
-export { HeartIcon } from './HeartIcon';
-export { FilmIcon } from './FilmIcon';
-export { ShoppingBagIcon } from './ShoppingBagIcon';
-export { GraduationCapIcon } from './GraduationCapIcon';
-export { ZapIcon } from './ZapIcon';
+/* Objetivos */
 export { TargetIcon } from './TargetIcon';
 
 /* Extras: los usan los átomos, aún no están en el set de Figma */
@@ -41,9 +31,6 @@ export { EyeOffIcon } from './EyeOffIcon';
 export { ChevronLeftIcon } from './ChevronLeftIcon';
 export { ChevronRightIcon } from './ChevronRightIcon';
 export { LoaderIcon } from './LoaderIcon';
-export { DotIcon } from './DotIcon';
-export { ArrowUpRightIcon } from './ArrowUpRightIcon';
-export { ArrowDownRightIcon } from './ArrowDownRightIcon';
 export { RefreshIcon } from './RefreshIcon';
 
 /* Navegación (Figma › Organisms › O01 Sidebar) */
@@ -58,9 +45,7 @@ export { MenuIcon } from './MenuIcon';
 
 /* Moléculas y organismos (Figma › Molecules y Organisms) */
 export { MoreHorizontalIcon } from './MoreHorizontalIcon';
-export { FilterIcon } from './FilterIcon';
 export { PencilIcon } from './PencilIcon';
-export { WifiOffIcon } from './WifiOffIcon';
 export { MoonIcon } from './MoonIcon';
 
 /* El ícono de cada estado: info, success, warning, danger */
