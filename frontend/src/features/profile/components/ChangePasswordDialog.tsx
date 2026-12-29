@@ -40,7 +40,8 @@ export function ChangePasswordDialog({ open, onClose }: ChangePasswordDialogProp
             label="Contraseña actual"
             name="current_password"
             type="password"
-            autoComplete="current-password"
+            // new-password: el navegador no pone la contraseña guardada. Hay que escribirla (con «off» la pone igual)
+            autoComplete="new-password"
             placeholder="Escribe tu contraseña actual"
             required
             error={errors.current_password}

@@ -29,6 +29,13 @@
     outline-offset: 2px;
   }
 
+  /* 4. Autocompletado: el navegador pinta el fondo del input con !important y no deja cambiarlo.
+     Se tapa con una sombra interna, y el texto recupera su color */
+  input:autofill {
+    box-shadow: inset 0 0 0 100px var(--color-background-page);
+    -webkit-text-fill-color: var(--color-content-primary);
+  }
+
   /* reducir el movimiento, las animaciones y transiciones son instantáneas (opcional usuario) */
   @media (prefers-reduced-motion: reduce) {
     *,

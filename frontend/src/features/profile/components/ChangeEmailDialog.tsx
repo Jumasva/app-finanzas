@@ -44,7 +44,7 @@ export function ChangeEmailDialog({ open, onClose, current }: ChangeEmailDialogP
             label="Correo electrónico nuevo"
             name="email"
             type="email"
-            autoComplete="email"
+            autoComplete="off"
             maxLength={255}
             placeholder="nombre@correo.com"
             required
@@ -55,7 +55,8 @@ export function ChangeEmailDialog({ open, onClose, current }: ChangeEmailDialogP
             label="Contraseña actual"
             name="current_password"
             type="password"
-            autoComplete="current-password"
+            // new-password: el navegador no pone la contraseña guardada. Hay que escribirla (con «off» la pone igual)
+            autoComplete="new-password"
             placeholder="Escribe tu contraseña actual"
             required
             helper="La pedimos para confirmar que eres tú."
