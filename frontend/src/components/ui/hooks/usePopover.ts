@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Estado de un desplegable (menú, Select, calendario): abierto o cerrado, y se cierra con un clic fuera de `root`.
+// Estado de un desplegable (menú, Select): abierto o cerrado, y se cierra con un clic fuera de `root`.
 // Escape lo maneja cada componente, porque además debe devolver el foco a su botón
 export function usePopover<T extends HTMLElement = HTMLDivElement>() {
   const [open, setOpen] = useState(false);

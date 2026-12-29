@@ -29,8 +29,8 @@ export function describedBy(
 }
 
 /* ══ FIELDSHELL · Figma › Molecules › M01 Form field: label arriba y mensaje abajo ══ */
-/* Lo comparten Form field, Select y Date field. 8 px entre label y control, 6 px hasta el mensaje.
-   htmlFor apunta al control; si es un botón (Select, Date field) el label también lo nombra */
+/* Lo comparten Form field y Select. 8 px entre label y control, 6 px hasta el mensaje.
+   htmlFor apunta al control; si es un botón (Select) el label también lo nombra */
 
 export function FieldShell({
   id,

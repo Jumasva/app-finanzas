@@ -25,13 +25,13 @@ type InputProps = Omit<React.ComponentProps<'input'>, 'size' | 'type'> & {
   size?: FieldSize;
   icon?: IconComponent;
   invalid?: boolean;
-  // Algo más dentro de la caja, a la derecha: el botón de limpiar del Search bar
+  // Algo más dentro de la caja, a la derecha
   suffix?: React.ReactNode;
 };
 
 /* ══ CLASES · Figma › Atomic Design › Input ══ */
 /* Solo la caja: la etiqueta y el texto de ayuda son átomos aparte (molécula FormField).
-   La caja y sus estados son los de styles.ts: los comparte con Select y Date field */
+   La caja y sus estados son los de styles.ts: los comparte con Select */
 
 // Ícono que trae cada tipo por defecto; se cambia con la prop icon
 const typeIcons: Partial<Record<string, IconComponent>> = {

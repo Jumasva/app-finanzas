@@ -6,7 +6,7 @@ const steps: Record<Axis, Record<string, number>> = {
   both: { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 },
 };
 
-// La posición a la que lleva una tecla en una lista navegable con flechas (tabs, radios, menú, opciones).
+// La posición a la que lleva una tecla en una lista navegable con flechas (menú, opciones).
 // Inicio y Fin van al primero y al último. undefined: la tecla no mueve. wrap: del último se pasa al primero
 export function moveIndex(
   key: string,

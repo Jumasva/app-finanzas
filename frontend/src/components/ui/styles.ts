@@ -1,15 +1,12 @@
 /* ══ ESTILOS COMPARTIDOS · clases que usan varios componentes de ui/ ══ */
 /* Si una clase se repite en dos componentes, va aquí: así un cambio de Figma se hace en un solo lugar */
 
-/* ── Botón gris de solo ícono: colapsar, cerrar, flechas de periodo y calendario, menú ⋯ ── */
+/* ── Botón gris de solo ícono: colapsar, cerrar, menú ⋯ ── */
 
 export const iconButton =
   'grid size-9 shrink-0 place-items-center rounded-md text-content-tertiary transition-colors hover:bg-background-subtle hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus disabled:cursor-not-allowed';
 
-// Deshabilitado se ve apagado y sin hover (flechas de periodo, paginación)
-export const iconButtonDisabled = 'disabled:text-content-disabled disabled:hover:bg-transparent';
-
-/* ── Caja de los campos: Input, Select y Date field (Figma › Atomic Design › Input) ── */
+/* ── Caja de los campos: Input y Select (Figma › Atomic Design › Input) ── */
 
 export type FieldSize = 'md' | 'lg';
 
@@ -27,7 +24,7 @@ export const fieldIconSizes: Record<FieldSize, string> = {
   lg: 'size-5',
 };
 
-// Borde, fondo y anillo según el estado. `open`: el desplegable del campo está abierto (Select, Date field)
+// Borde, fondo y anillo según el estado. `open`: el desplegable del campo está abierto (Select)
 export function fieldState({
   invalid = false,
   disabled = false,
@@ -66,7 +63,7 @@ export const modalBackdrop = 'backdrop:bg-background-inverse/40';
 
 export const modalPanel = 'border border-border-subtle bg-background-page text-content-primary shadow-elevation-3';
 
-/* ── Panel flotante: menús, opciones del Select y calendario ── */
+/* ── Panel flotante: menús y opciones del Select ── */
 
 export const popoverPanel = 'rounded-lg border border-border-subtle bg-background-page shadow-elevation-2';
 
