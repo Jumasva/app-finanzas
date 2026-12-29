@@ -1,11 +1,8 @@
 'use client';
 
-import { useState } from 'react';
 import { FormField } from '@/components/ui/molecules/FormField';
-import { ConfirmDialog } from '@/components/ui/organisms/ConfirmDialog';
+import { FormDialog } from '@/components/ui/organisms/FormDialog';
 import { deactivateAccount } from '@/features/auth/api';
-import { AuthAlert } from '@/features/auth/components/AuthAlert';
-import { useApiForm } from '@/hooks/useApiForm';
 
 type DeactivateAccountDialogProps = {
   open: boolean;
@@ -17,58 +14,34 @@ type DeactivateAccountDialogProps = {
    (GESCU-046) y se conserva la información (GESCU-047). Se reactiva pidiendo el enlace en /reactiva-tu-cuenta */
 
 export function DeactivateAccountDialog({ open, onClose }: DeactivateAccountDialogProps) {
-  const { loading, fieldErrors, alert, wait, run, reset } = useApiForm();
-  const [password, setPassword] = useState('');
-
-  function close() {
-    onClose();
-    reset();
-    setPassword('');
-  }
-
-  async function confirm() {
-    await run(async () => {
-      await deactivateAccount(password);
-      // replace: descarta la app en memoria y «atrás» no vuelve a una pantalla privada
-      window.location.replace('/ingresar');
-    });
+  async function deactivate(form: FormData) {
+    await deactivateAccount(String(form.get('password')));
+    // replace: descarta la app en memoria y «atrás» no vuelve a una pantalla privada
+    window.location.replace('/ingresar');
   }
 
   return (
-    <ConfirmDialog
+    <FormDialog
       open={open}
-      onClose={close}
-      onConfirm={confirm}
-      loading={loading}
+      onClose={onClose}
+      tone="danger"
       title="¿Desactivar tu cuenta?"
-      description={
-        <p>
-          Cerraremos tu sesión en todos los dispositivos. Tu información se conserva: cuando quieras volver, pide un
-          enlace de reactivación desde la pantalla de inicio de sesión.
-        </p>
-      }
-      confirmLabel="Desactivar cuenta"
+      description="Cerraremos tu sesión en todos los dispositivos. Tu información se conserva: cuando quieras volver, pide un enlace de reactivación al iniciar sesión."
+      submitLabel="Desactivar cuenta"
+      onSubmit={deactivate}
     >
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          confirm();
-        }}
-        noValidate
-        className="flex flex-col gap-4"
-      >
-        <AuthAlert alert={alert} wait={wait.seconds} />
+      {(errors) => (
         <FormField
-          label="Escribe tu contraseña para confirmar"
+          label="Contraseña actual"
           name="password"
           type="password"
           autoComplete="current-password"
+          placeholder="Escribe tu contraseña actual"
           required
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          error={fieldErrors.password}
+          helper="La pedimos para confirmar que eres tú."
+          error={errors.password}
         />
-      </form>
-    </ConfirmDialog>
+      )}
+    </FormDialog>
   );
 }

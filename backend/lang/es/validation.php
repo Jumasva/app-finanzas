@@ -13,6 +13,7 @@ return [
         'string' => ':Attribute debe tener al menos :min caracteres.',
     ],
     'required' => 'Escribe tu :attribute.',
+    'required_with' => 'Escribe tu :attribute.',
     'string' => ':Attribute debe ser un texto.',
     'unique' => 'Ya existe una cuenta con este :attribute.',
 
