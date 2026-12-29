@@ -54,7 +54,7 @@ it('responde 422 cuando el nombre de usuario es de otra cuenta, sin distinguir m
 
 it('actualiza el correo y lo guarda en minúsculas', function () {
     $this->actingAs($this->user)
-        ->patchJson('/api/v1/profile', ['email' => 'Ana.Perez@Correo.com'])
+        ->patchJson('/api/v1/profile', ['email' => 'Ana.Perez@Correo.com', 'current_password' => 'password'])
         ->assertOk()
         ->assertJsonPath('data.email', 'ana.perez@correo.com')
         ->assertJsonPath('data.name', 'Ana Pérez')
@@ -66,7 +66,7 @@ it('actualiza el correo y lo guarda en minúsculas', function () {
 
 it('no pide verificar otra vez cuando el correo no cambia', function () {
     $this->actingAs($this->user)
-        ->patchJson('/api/v1/profile', ['name' => 'Ana', 'email' => 'ANA@correo.com'])
+        ->patchJson('/api/v1/profile', ['name' => 'Ana', 'email' => 'ANA@correo.com', 'current_password' => 'password'])
         ->assertOk()
         ->assertJsonPath('data.email_verified_at', $this->user->email_verified_at->toIso8601ZuluString());
 
@@ -75,7 +75,7 @@ it('no pide verificar otra vez cuando el correo no cambia', function () {
 
 it('acepta que envíe su mismo correo', function () {
     $this->actingAs($this->user)
-        ->patchJson('/api/v1/profile', ['name' => 'Ana', 'email' => 'ANA@correo.com'])
+        ->patchJson('/api/v1/profile', ['name' => 'Ana', 'email' => 'ANA@correo.com', 'current_password' => 'password'])
         ->assertOk();
 });
 
@@ -83,12 +83,25 @@ it('responde 422 cuando el correo pertenece a otra cuenta, sin distinguir mayús
     User::factory()->create(['email' => 'luis@correo.com']);
 
     $this->actingAs($this->user)
-        ->patchJson('/api/v1/profile', ['email' => 'LUIS@correo.com'])
+        ->patchJson('/api/v1/profile', ['email' => 'LUIS@correo.com', 'current_password' => 'password'])
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['email' => 'Ya existe una cuenta con este correo.']);
 
     expect($this->user->fresh()->email)->toBe('ana@correo.com');
 });
+
+it('responde 422 y no cambia el correo sin la contraseña correcta', function (array $data, string $message) {
+    $this->actingAs($this->user)
+        ->patchJson('/api/v1/profile', ['email' => 'nuevo@correo.com', ...$data])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['current_password' => $message]);
+
+    expect($this->user->fresh()->email)->toBe('ana@correo.com');
+    Notification::assertNothingSent();
+})->with([
+    'sin contraseña' => [[], 'Escribe tu contraseña actual.'],
+    'contraseña incorrecta' => [['current_password' => 'otra clave 1'], 'La contraseña actual no es correcta.'],
+]);
 
 it('responde 422 cuando un campo enviado no cumple el formato', function (array $data, string $field, string $message) {
     $this->actingAs($this->user)
@@ -108,7 +121,7 @@ it('deja corregir el correo aunque no esté verificado', function () {
     $user = User::factory()->unverified()->create(['email' => 'luis@corre.com']);
 
     $this->actingAs($user)
-        ->patchJson('/api/v1/profile', ['email' => 'luis@correo.com'])
+        ->patchJson('/api/v1/profile', ['email' => 'luis@correo.com', 'current_password' => 'password'])
         ->assertOk()
         ->assertJsonPath('data.email', 'luis@correo.com');
 

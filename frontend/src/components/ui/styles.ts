@@ -56,7 +56,7 @@ export function fieldIconState({
   return 'text-content-tertiary group-focus-within:text-brand-primary';
 }
 
-/* ── Ventanas modales (<dialog>): Dialog, Confirm dialog y el cajón del menú móvil ── */
+/* ── Ventanas modales (<dialog>): Dialog y el cajón del menú móvil ── */
 
 // Fondo oscuro detrás del modal
 export const modalBackdrop = 'backdrop:bg-background-inverse/40';

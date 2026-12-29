@@ -28,6 +28,8 @@ class UpdateProfileRequest extends FormRequest
         return [
             'name' => ['sometimes', 'required', 'string', 'max:100'],
             'username' => ['sometimes', ...$this->usernameRules($this->user())],
+            // Cambiar el correo cambia con qué se entra: se confirma con la contraseña
+            'current_password' => ['required_with:email', 'string', 'current_password'],
             'email' => ['sometimes', 'required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($this->user())],
         ];
     }

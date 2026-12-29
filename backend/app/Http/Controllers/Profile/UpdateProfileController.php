@@ -14,7 +14,7 @@ class UpdateProfileController extends Controller
      */
     public function __invoke(UpdateProfileRequest $request, UpdateProfile $updateProfile): UserResource
     {
-        $user = $updateProfile->handle($request->user(), $request->validated());
+        $user = $updateProfile->handle($request->user(), $request->safe()->except('current_password'));
 
         return UserResource::make($user);
     }

@@ -6,9 +6,9 @@ import { api } from '@/lib/api';
 // Recurso Currency del contrato
 export type Currency = { code: User['currency_code']; name: string };
 
-// 200 con el User actualizado. Solo se envía lo que cambió. Si cambia el correo, email_verified_at queda
+// 200 con el User actualizado. Solo se envía lo que se edita; con email va también current_password. Si cambia el correo, email_verified_at queda
 // vacío y llega un enlace al correo nuevo (RF-VECOR-064). 422 si el formato no sirve, o el correo o el usuario ya existen
-export function updateProfile(data: { name?: string; username?: string; email?: string }) {
+export function updateProfile(data: { name?: string; username?: string; email?: string; current_password?: string }) {
   return api<{ data: User }>('/profile', { method: 'PATCH', body: data });
 }
 
